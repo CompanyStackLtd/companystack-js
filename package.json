@@ -1,0 +1,71 @@
+{
+  "name": "companystack",
+  "version": "0.1.0",
+  "description": "JavaScript and TypeScript client and command-line tool for the CompanyStack API: UK company data from Companies House (profiles, officers, PSCs, filings, financials, health scores, KYB, change feed, lists). Typed, fetch-based, zero dependencies.",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "bin": {
+    "companystack": "dist/esm/cli/main.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && tsc -p tsconfig.cli.json && node scripts/postbuild.mjs",
+    "typecheck": "tsc -p tsconfig.cli.json --noEmit && tsc -p tsconfig.test.json",
+    "test": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && tsc -p tsconfig.cli.json && node scripts/postbuild.mjs && node --import tsx --test test/*.test.ts",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "companystack",
+    "companies-house",
+    "uk",
+    "company-data",
+    "kyb",
+    "due-diligence",
+    "beneficial-ownership",
+    "psc",
+    "sdk",
+    "api-client",
+    "cli"
+  ],
+  "homepage": "https://github.com/CompanyStackLtd/companystack-js#readme",
+  "bugs": {
+    "url": "https://github.com/CompanyStackLtd/companystack-js/issues"
+  },
+  "author": "CompanyStack Limited (https://companystack.co.uk)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CompanyStackLtd/companystack-js.git"
+  }
+}
