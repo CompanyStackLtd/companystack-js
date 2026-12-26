@@ -1,6 +1,8 @@
-# CompanyStack for JavaScript and TypeScript
+# CompanyStack for JavaScript and TypeScript: Companies House data, with filed accounts as figures
 
-The client for the [CompanyStack API](https://companystack.co.uk/docs?utm_source=npm): UK company data from Companies House. It covers company search and profiles, officers, persons with significant control, filing history, financials parsed from filed accounts, health scores, KYB checks, the register change feed and your company lists.
+The client for the [CompanyStack API](https://companystack.co.uk/docs?utm_source=npm) (CoIntel™ by CompanyStack): UK company data from Companies House. It covers company search and profiles, officers, persons with significant control, filing history, financials parsed from filed accounts, health scores, KYB checks, the register change feed and your company lists.
+
+**Who uses it.** Developers adding UK company checks to a product or a back office: customer and supplier onboarding (KYB), credit control, CRM enrichment and watching companies for changes.
 
 - Typed: requests and the core responses (`Company`, `HealthScore`, `FinancialHistory`, `KybCheckResult`…) are TypeScript types generated from the OpenAPI spec.
 - Zero runtime dependencies, built on `fetch`. Works in Node 18+, Deno and Bun, as ESM or CommonJS.
@@ -27,6 +29,17 @@ for (const c of results) console.log(c.company_number, c.company_name, c.company
 
 const tesco = await cs.getCompany('00445790');
 console.log(tesco.accounts?.next_due);
+```
+
+That prints (read on 26 December 2026):
+
+```text
+00445790 TESCO PLC active
+08629715 TESCO CORPORATE TREASURY SERVICES PLC active
+07251526 TESCO PROPERTY FINANCE 3 PLC active
+07455552 TESCO PROPERTY FINANCE 4 PLC active
+07004310 TESCO PROPERTY FINANCE 2 PLC active
+2027-08-26
 ```
 
 CommonJS works too: `const { CompanyStack } = require('companystack');`
@@ -148,6 +161,14 @@ npm test          # builds ESM and CJS, then runs the tests against a local mock
 ## Pricing
 
 Free API plan: £0, 1,000 requests a day, 30 a minute, no card: search (first page, up to 10 results), autocomplete and full company profiles. Starter: £29/month or £288/year, adding officers, owners (PSC), filing history, filed accounts and health scores. Pay as you go, without a monthly plan: prepaid credits from £10 (1,000 credits), used only for calls your plan does not include. Current prices and limits: [companystack.co.uk/pricing](https://companystack.co.uk/pricing?product=api).
+
+## Other ways to use the same data
+
+- In code: the [Python client](https://github.com/CompanyStackLtd/companystack-python) and the JavaScript and TypeScript client (this repository) cover the whole API, including figures from filed accounts, health scores, KYB checks and the register change feed.
+- In an assistant: the [MCP server](https://github.com/CompanyStackLtd/companystack-mcp) for Claude, Cursor and other MCP clients.
+- In an agent framework: [LangChain tools](https://github.com/CompanyStackLtd/langchain-companystack), [CrewAI tools](https://github.com/CompanyStackLtd/crewai-companystack) and a [Composio toolkit](https://github.com/CompanyStackLtd/composio-companystack).
+- Without code: [n8n nodes](https://github.com/CompanyStackLtd/n8n-nodes-companystack) and [Clay recipes](https://github.com/CompanyStackLtd/companystack-clay).
+- How this differs from the Companies House API: [the comparison](https://companystack.co.uk/compare/companies-house).
 
 ## About the data
 
